@@ -6,18 +6,20 @@ public:
     int findPlatformBrute(vector<int>& arrival, vector<int>& departure) {
         int n = arrival.size();
 
-        int platformsRequired = 1;
+        int platformsRequired = 0;
+
         for (int i = 0; i < n; i++) {
             int count = 1;
+
             for (int j = 0; j < n; j++) {
                 if (i != j) {
                     if (arrival[i] >= arrival[j] && departure[j] >= arrival[i]) {
                         count++;
                     }
-
-                    platformsRequired = max(platformsRequired, count);
                 }
             }
+
+            platformsRequired = max(platformsRequired, count);
         }
 
         return platformsRequired;
@@ -32,11 +34,9 @@ public:
         sort(arrival.begin(), arrival.end());
         sort(departure.begin(), departure.end());
 
-        int i = 0;
-        int j = 0;
-
-        int count = 1;
-        int platformsRequired = 1;
+        int i = 0, j = 0;
+        int count = 0;
+        int platformsRequired = 0;
 
         while (i < n && j < n) {
             if (arrival[i] <= departure[j]) {
