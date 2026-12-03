@@ -4,11 +4,29 @@ using namespace std;
 
 class Solution {
 public:
+    int longestNonRepeatingSubstringBrute(string& s) {
+        int n = s.size();
+        int longest = INT_MIN;
+
+        for (int i = 0; i < n; i++) {
+            vector<int> hash(26, 0);
+            for (int j = i; j < n; j++) {
+                if (hash[j - 'a'] == 1)
+                    break;
+
+                hash[j - 'a'] = 1;
+                longest = max(longest, j - i + 1);
+            }
+        }
+
+        return longest;
+    }
+
     /**
      * TC: O(n)
      * SC: O(26)
      */
-    int longestNonRepeatingSubstring(string& s) {
+    int longestNonRepeatingSubstringOptimal(string& s) {
         int n = s.size();
         vector<int> letters(26, 0);
 
@@ -43,7 +61,11 @@ int main() {
 
     string s = "abcabcbb";
 
-    cout << "Longest Non-Repeating Substring: " << sol.longestNonRepeatingSubstring(s) << endl;
+    cout << "Longest Non-Repeating Substring(Brute): " << sol.longestNonRepeatingSubstringBrute(s)
+         << endl;
+
+    cout << "Longest Non-Repeating Substring(Optimal): "
+         << sol.longestNonRepeatingSubstringOptimal(s) << endl;
 
     return 0;
 }
