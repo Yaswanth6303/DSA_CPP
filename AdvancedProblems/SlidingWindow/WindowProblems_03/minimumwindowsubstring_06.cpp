@@ -8,7 +8,7 @@ public:
         int m = t.size();
 
         int minLen = INT_MAX;
-        int sIndex = -1;
+        string result = "";
 
         for (int i = 0; i < n; i++) {
             vector<int> hash(256, 0);
@@ -17,30 +17,31 @@ public:
             }
 
             int count = 0;
-            for (int j = i; j < s.size(); ++j) {
+            for (int j = i; j < n; ++j) {
                 if (hash[s[j]] > 0) {
                     count++;
                 }
                 hash[s[j]]--;
 
                 if (count == m) {
-                    if (minLen > j - i + 1) {
-                        minLen = j - i + 1;
-                        sIndex = i;
+                    int length = j - i + 1;
+                    if (minLen > length) {
+                        minLen = length;
+                        result = s.substr(i, length);
                     }
                     break;
                 }
             }
         }
 
-        return (sIndex == -1) ? "" : s.substr(sIndex, minLen);
+        return result;
     }
 
     string minWindowOptimal(string& s, string& t) {
         int n = s.size();
         int m = t.size();
         int minLen = INT_MAX;
-        int sIndex = -1;
+        string result = "";
 
         vector<int> hash(256, 0);
         for (char ch : t) {
@@ -58,9 +59,10 @@ public:
 
             hash[s[r]]--;
             while (count == m) {
-                if (r - l + 1 < minLen) {
-                    minLen = r - l + 1;
-                    sIndex = l;
+                int length = r - l + 1;
+                if (length < minLen) {
+                    minLen = length;
+                    result = s.substr(l, length);
                 }
 
                 hash[s[l]]++;
@@ -71,7 +73,7 @@ public:
             }
         }
 
-        return (sIndex == -1) ? "" : s.substr(sIndex, minLen);
+        return result;
     }
 };
 
